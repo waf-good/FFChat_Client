@@ -1,0 +1,193 @@
+/********************************************************************************
+** Form generated from reading UI file 'chatdialog.ui'
+**
+** Created by: Qt User Interface Compiler version 5.15.2
+**
+** WARNING! All changes made in this file will be lost when recompiling UI file!
+********************************************************************************/
+
+#ifndef UI_CHATDIALOG_H
+#define UI_CHATDIALOG_H
+
+#include <QtCore/QVariant>
+#include <QtWidgets/QApplication>
+#include <QtWidgets/QDialog>
+#include <QtWidgets/QHBoxLayout>
+#include <QtWidgets/QLabel>
+#include <QtWidgets/QSpacerItem>
+#include <QtWidgets/QStackedWidget>
+#include <QtWidgets/QVBoxLayout>
+#include <QtWidgets/QWidget>
+#include <chatuserlist.h>
+#include <clickedbtn.h>
+#include <customizeedit.h>
+#include <statewidget.h>
+#include "applyfriendpage.h"
+#include "chatpage.h"
+#include "contactuserlist.h"
+#include "searchlist.h"
+
+QT_BEGIN_NAMESPACE
+
+class Ui_ChatDialog
+{
+public:
+    QHBoxLayout *horizontalLayout;
+    QWidget *sideBar_wid;
+    QVBoxLayout *verticalLayout;
+    QLabel *side_head_label;
+    StateWidget *side_chat_wid;
+    StateWidget *side_friend_wid;
+    QSpacerItem *verticalSpacer;
+    QWidget *chat_user_wid;
+    QVBoxLayout *verticalLayout_2;
+    QWidget *search_wid;
+    QHBoxLayout *horizontalLayout_2;
+    CustomizeEdit *search_edit;
+    ClickedBtn *add_pb;
+    ChatUserList *chat_user_list;
+    SearchList *search_list;
+    ContactUserList *con_user_list;
+    QStackedWidget *stackedWidget;
+    ChatPage *chat_page;
+    ApplyFriendPage *friend_apply_page;
+
+    void setupUi(QDialog *ChatDialog)
+    {
+        if (ChatDialog->objectName().isEmpty())
+            ChatDialog->setObjectName(QString::fromUtf8("ChatDialog"));
+        ChatDialog->resize(700, 500);
+        ChatDialog->setMinimumSize(QSize(700, 500));
+        horizontalLayout = new QHBoxLayout(ChatDialog);
+        horizontalLayout->setSpacing(0);
+        horizontalLayout->setObjectName(QString::fromUtf8("horizontalLayout"));
+        horizontalLayout->setContentsMargins(0, 0, 0, 0);
+        sideBar_wid = new QWidget(ChatDialog);
+        sideBar_wid->setObjectName(QString::fromUtf8("sideBar_wid"));
+        QSizePolicy sizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
+        sizePolicy.setHorizontalStretch(0);
+        sizePolicy.setVerticalStretch(0);
+        sizePolicy.setHeightForWidth(sideBar_wid->sizePolicy().hasHeightForWidth());
+        sideBar_wid->setSizePolicy(sizePolicy);
+        sideBar_wid->setMinimumSize(QSize(50, 0));
+        sideBar_wid->setMaximumSize(QSize(50, 16777215));
+        verticalLayout = new QVBoxLayout(sideBar_wid);
+        verticalLayout->setSpacing(20);
+        verticalLayout->setObjectName(QString::fromUtf8("verticalLayout"));
+        verticalLayout->setContentsMargins(-1, 9, -1, -1);
+        side_head_label = new QLabel(sideBar_wid);
+        side_head_label->setObjectName(QString::fromUtf8("side_head_label"));
+        side_head_label->setMinimumSize(QSize(35, 35));
+        side_head_label->setMaximumSize(QSize(35, 35));
+
+        verticalLayout->addWidget(side_head_label);
+
+        side_chat_wid = new StateWidget(sideBar_wid);
+        side_chat_wid->setObjectName(QString::fromUtf8("side_chat_wid"));
+        side_chat_wid->setMinimumSize(QSize(30, 30));
+        side_chat_wid->setMaximumSize(QSize(30, 30));
+
+        verticalLayout->addWidget(side_chat_wid);
+
+        side_friend_wid = new StateWidget(sideBar_wid);
+        side_friend_wid->setObjectName(QString::fromUtf8("side_friend_wid"));
+        side_friend_wid->setMinimumSize(QSize(30, 30));
+        side_friend_wid->setMaximumSize(QSize(30, 30));
+
+        verticalLayout->addWidget(side_friend_wid);
+
+        verticalSpacer = new QSpacerItem(20, 40, QSizePolicy::Minimum, QSizePolicy::Expanding);
+
+        verticalLayout->addItem(verticalSpacer);
+
+
+        horizontalLayout->addWidget(sideBar_wid);
+
+        chat_user_wid = new QWidget(ChatDialog);
+        chat_user_wid->setObjectName(QString::fromUtf8("chat_user_wid"));
+        sizePolicy.setHeightForWidth(chat_user_wid->sizePolicy().hasHeightForWidth());
+        chat_user_wid->setSizePolicy(sizePolicy);
+        chat_user_wid->setMinimumSize(QSize(270, 0));
+        chat_user_wid->setMaximumSize(QSize(180, 16777215));
+        verticalLayout_2 = new QVBoxLayout(chat_user_wid);
+        verticalLayout_2->setSpacing(0);
+        verticalLayout_2->setObjectName(QString::fromUtf8("verticalLayout_2"));
+        verticalLayout_2->setContentsMargins(0, 0, 0, 0);
+        search_wid = new QWidget(chat_user_wid);
+        search_wid->setObjectName(QString::fromUtf8("search_wid"));
+        search_wid->setMinimumSize(QSize(0, 50));
+        search_wid->setMaximumSize(QSize(16777215, 50));
+        horizontalLayout_2 = new QHBoxLayout(search_wid);
+        horizontalLayout_2->setObjectName(QString::fromUtf8("horizontalLayout_2"));
+        horizontalLayout_2->setContentsMargins(0, 0, 0, 0);
+        search_edit = new CustomizeEdit(search_wid);
+        search_edit->setObjectName(QString::fromUtf8("search_edit"));
+        search_edit->setMinimumSize(QSize(0, 25));
+        search_edit->setMaximumSize(QSize(16777215, 25));
+
+        horizontalLayout_2->addWidget(search_edit);
+
+        add_pb = new ClickedBtn(search_wid);
+        add_pb->setObjectName(QString::fromUtf8("add_pb"));
+        add_pb->setMinimumSize(QSize(25, 25));
+        add_pb->setMaximumSize(QSize(25, 25));
+
+        horizontalLayout_2->addWidget(add_pb);
+
+
+        verticalLayout_2->addWidget(search_wid);
+
+        chat_user_list = new ChatUserList(chat_user_wid);
+        chat_user_list->setObjectName(QString::fromUtf8("chat_user_list"));
+
+        verticalLayout_2->addWidget(chat_user_list);
+
+        search_list = new SearchList(chat_user_wid);
+        search_list->setObjectName(QString::fromUtf8("search_list"));
+
+        verticalLayout_2->addWidget(search_list);
+
+        con_user_list = new ContactUserList(chat_user_wid);
+        con_user_list->setObjectName(QString::fromUtf8("con_user_list"));
+
+        verticalLayout_2->addWidget(con_user_list);
+
+
+        horizontalLayout->addWidget(chat_user_wid);
+
+        stackedWidget = new QStackedWidget(ChatDialog);
+        stackedWidget->setObjectName(QString::fromUtf8("stackedWidget"));
+        chat_page = new ChatPage();
+        chat_page->setObjectName(QString::fromUtf8("chat_page"));
+        stackedWidget->addWidget(chat_page);
+        friend_apply_page = new ApplyFriendPage();
+        friend_apply_page->setObjectName(QString::fromUtf8("friend_apply_page"));
+        stackedWidget->addWidget(friend_apply_page);
+
+        horizontalLayout->addWidget(stackedWidget);
+
+
+        retranslateUi(ChatDialog);
+
+        stackedWidget->setCurrentIndex(1);
+
+
+        QMetaObject::connectSlotsByName(ChatDialog);
+    } // setupUi
+
+    void retranslateUi(QDialog *ChatDialog)
+    {
+        ChatDialog->setWindowTitle(QCoreApplication::translate("ChatDialog", "Dialog", nullptr));
+        side_head_label->setText(QString());
+        add_pb->setText(QString());
+    } // retranslateUi
+
+};
+
+namespace Ui {
+    class ChatDialog: public Ui_ChatDialog {};
+} // namespace Ui
+
+QT_END_NAMESPACE
+
+#endif // UI_CHATDIALOG_H

@@ -1,0 +1,32 @@
+#ifndef FINDSUCCESSDLG_H
+#define FINDSUCCESSDLG_H
+
+#include <QDialog>
+#include <memory>
+#include "userdata.h"
+
+namespace Ui {
+class FindSuccessDlg;
+}
+
+class FindSuccessDlg : public QDialog
+{
+    Q_OBJECT
+
+public:
+    explicit FindSuccessDlg(QWidget *parent = nullptr);
+    ~FindSuccessDlg();
+
+    void SetSearchInfo(std::shared_ptr<SearchInfo> searchInfo);
+
+private slots:
+    void on_addFriend_pb_clicked();
+
+private:
+    Ui::FindSuccessDlg *ui;
+
+    std::shared_ptr<SearchInfo> _searchInfo;
+    QWidget *_parent;
+};
+
+#endif // FINDSUCCESSDLG_H

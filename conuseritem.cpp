@@ -1,0 +1,65 @@
+#include "conuseritem.h"
+#include "ui_conuseritem.h"
+
+ConUserItem::ConUserItem(QWidget *parent) :
+    ListItemBase(parent),
+    ui(new Ui::ConUserItem)
+{
+    ui->setupUi(this);
+    SetItemType(ListItemType::CONTACT_USER_ITEM);
+    ui->red_point->raise();
+    ShowRedPoint(false);
+}
+
+ConUserItem::~ConUserItem()
+{
+    delete ui;
+}
+
+QSize ConUserItem::sizeHint() const
+{
+    return QSize(250,70);
+}
+
+void ConUserItem::SetInfo(std::shared_ptr<AuthInfo> auth_info)
+{
+    _info=std::make_shared<UserInfo>(auth_info);
+    //加载图片
+    QPixmap pixmap(_info->_icon);
+    ui->icon_label->setPixmap(pixmap.scaled(ui->icon_label->size(),Qt::KeepAspectRatio,Qt::SmoothTransformation));
+    ui->icon_label->setScaledContents(true);
+
+    ui->userName_label->setText(_info->_name);
+}
+
+void ConUserItem::SetInfo(std::shared_ptr<AuthRsp> auth_rsp)
+{
+    _info=std::make_shared<UserInfo>(auth_rsp);
+    //加载图片
+    QPixmap pixmap(_info->_icon);
+    ui->icon_label->setPixmap(pixmap.scaled(ui->icon_label->size(),Qt::KeepAspectRatio,Qt::SmoothTransformation));
+    ui->icon_label->setScaledContents(true);
+
+    ui->userName_label->setText(_info->_name);
+}
+
+void ConUserItem::SetInfo(int uid, QString name, QString icon)
+{
+    _info=std::make_shared<UserInfo>(uid,name,icon);
+    //加载图片
+    QPixmap pixmap(_info->_icon);
+    ui->icon_label->setPixmap(pixmap.scaled(ui->icon_label->size(),Qt::KeepAspectRatio,Qt::SmoothTransformation));
+    ui->icon_label->setScaledContents(true);
+
+    ui->userName_label->setText(_info->_name);
+}
+
+void ConUserItem::ShowRedPoint(bool show)
+{
+    if(show){
+        ui->red_point->show();
+    }
+    else {
+        ui->red_point->hide();
+    }
+}
